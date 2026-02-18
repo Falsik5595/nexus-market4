@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS MARKET | Игровая валюта и Бустинг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #bc13fe;
+            --bg-dark: #0b0b0e;
+            --bg-card: #16161c;
+            --text-main: #ffffff;
+            --text-gray: #a0a0a0;
+            --accent-boost: #ff0055;
+            --success: #00ff88;
+            --input-bg: #1a1a24;
+            --input-border: #2a2a3a;
+            --warning: #ffaa00;
+            --gold: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+        }
+
+        a { text-decoration: none; color: white; transition: 0.3s; cursor: pointer; }
+        ul { list-style: none; }
+        button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+        /* === NAVIGATION === */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 11, 14, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { 
+            font-weight: 500; 
+            font-size: 0.9rem; 
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .btn-login {
+            padding: 10px 25px;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            color: var(--primary);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        /* === HERO === */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(188, 19, 254, 0.15) 0%, rgba(11, 11, 14, 1) 70%),
+                        url(https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop) center/cover;
+            padding-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(188, 19, 254, 0.7);
+        }
+
+        /* === SECTIONS === */
+        .products, .boosting, .reviews, .faq, .stats, .hot-deals, .live-feed {
+            padding: 100px 5%;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        .boosting .section-title::after { background: var(--accent-boost); box-shadow: 0 0 10px var(--accent-boost); }
+        .reviews .section-title::after { background: var(--success); box-shadow: 0 0 10px var(--success); }
+        .faq .section-title::after { background: var(--secondary); box-shadow: 0 0 10px var(--secondary); }
+        .stats .section-title::after { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+        .hot-deals .section-title::after { background: #ff4444; box-shadow: 0 0 10px #ff4444; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* === STATS SECTION === */
+        .stats {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.05), rgba(188, 19, 254, 0.05));
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0, 243, 255, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* === HOT DEALS SECTION === */
+        .hot-deals {
+            background: rgba(255, 68, 68, 0.05);
+            border: 1px solid rgba(255, 68, 68, 0.2);
+            border-radius: 20px;
+            margin: 50px 5%;
+            padding: 60px 5%;
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .timer-box {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 100px;
+            border: 2px solid #ff4444;
+            box-shadow: 0 0 30px rgba(255, 68, 68, 0.3);
+        }
+
+        .timer-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+        }
+
+        .timer-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .deal-card {
+            background: linear-gradient(135deg, rgba(255, 68, 68, 0.1), rgba(255, 100, 100, 0.05));
+            border: 2px solid #ff4444;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deal-card::before {
+            content: '🔥 HOT DEAL';
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: #ff4444;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .deal-title {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .deal-price {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-gray);
+            font-size: 1.5rem;
+        }
+
+        .new-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ff4444;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .discount-percent {
+            background: #ff4444;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* === LIVE FEED SECTION === */
+        .live-feed {
+            background: #0d0d12;
+        }
+
+        .feed-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .feed-item {
+            background: var(--bg-card);
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 4px solid var(--success);
+            animation: slideIn 0.5s ease;
+            transition: 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .feed-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .feed-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feed-info {
+            flex: 1;
+        }
+
+        .feed-text {
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .feed-time {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .feed-status {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--success);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .live-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* === CARDS === */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.15);
+        }
+
+        .card-img {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .img-tf2 { 
+            background-image: url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b930eb4e-9fc5-4cb0-8308-5229b3f01920/ddjwuau-11527480-9fe0-4115-9d3d-52cf789d76fb.png/v1/fill/w_1192,h_670,q_70,strp/titanfall_2__aftermath_by_admiralsnekbar_ddjwuau-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjE2MCIsInBhdGgiOiIvZi9iOTMwZWI0ZS05ZmM1LTRjYjAtODMwOC01MjI5YjNmMDE5MjAvZGRqd3VhdS0xMTUyNzQ4MC05ZmUwLTQxMTUtOWQzZC01MmNmNzg5ZDc2ZmIucG5nIiwid2lkdGgiOiI8PTM4NDAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.5afsBiW2rWbhp7sqTkftvdfx8XfIt0dgN2nOyvN3zRo); 
+        }
+        .img-once { 
+            background-image: url(https://images.wallpapersden.com/image/wxl-once-human-2024-gaming_92976.jpg); 
+        }
+        .img-ac7 { 
+            background-image: url(https://i.redd.it/abh0a8f1pa5z.png); 
+        }
+
+        .card-content { padding: 25px; }
+
+        .game-tag {
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .card p { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 15px; line-height: 1.5; }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        .price { font-size: 1.4rem; font-weight: bold; }
+        .price.small { font-size: 1.2rem; }
+
+        .discount-badge {
+            background: linear-gradient(45deg, #ff0055, #ff6600);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .btn-buy {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--text-gray);
+            color: white;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .btn-buy:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: black;
+        }
+
+        /* === BOOSTING === */
+        .boost-card { border: 1px solid rgba(255, 0, 85, 0.2); }
+        .boost-card:hover {
+            border-color: var(--accent-boost);
+            box-shadow: 0 15px 40px rgba(255, 0, 85, 0.2);
+        }
+        .boost-tag { color: var(--accent-boost); }
+        .btn-boost { border-color: var(--accent-boost); color: var(--accent-boost); }
+        .btn-boost:hover { background: var(--accent-boost); color: white; }
+
+        /* === REVIEWS === */
+        .reviews { background: #0f0f14; }
+        .review-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--success);
+        }
+        .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .avatar {
+            width: 45px; height: 45px;
+            background: #2a2a35;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: var(--primary);
+            border: 2px solid var(--primary); font-size: 1.1rem;
+        }
+        .user-info h4 { font-size: 1rem; }
+        .user-info span { font-size: 0.75rem; color: var(--text-gray); }
+        .stars { color: #ffd700; font-size: 0.9rem; margin: 8px 0; }
+        .review-text { color: #d1d1d1; line-height: 1.6; font-size: 0.95rem; }
+        .review-date { font-size: 0.75rem; color: #666; margin-top: 10px; }
+
+        /* === FAQ SECTION === */
+        .faq { background: #0d0d12; }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 243, 255, 0.05);
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--primary);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 25px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 25px 25px;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            margin-right: 15px;
+            color: var(--secondary);
+        }
+
+        .faq-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .step-card h4 {
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .step-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* === MODAL === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+        .modal.active { display: flex; animation: fadeIn 0.3s; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 35px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 50px rgba(0, 243, 255, 0.3);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.8rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .modal-close:hover { color: var(--primary); transform: rotate(90deg); }
+
+        .modal h3 { 
+            margin-bottom: 25px; 
+            color: var(--primary); 
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.2);
+        }
+        .form-group input::placeholder { color: #555; }
+
+        .payment-section {
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .payment-title {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .security-notice {
+            background: rgba(255, 170, 0, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(188, 19, 254, 0.5);
+        }
+
+        .modal-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        .modal-switch a {
+            color: var(--primary);
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        .modal-switch a:hover { text-decoration: underline; }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* === CHAT WIDGET === */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1500;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 5px 30px rgba(0, 243, 255, 0.4);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(0, 243, 255, 0.6);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-window.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            font-size: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .chat-close:hover { transform: rotate(90deg); }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+        }
+
+        .message.user {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid var(--input-border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chat-send {
+            padding: 10px 20px;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .chat-send:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .online-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 50px 5% 30px;
+            background: #050507;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .socials { margin: 25px 0; }
+        .socials a { font-size: 1.8rem; margin: 0 12px; color: var(--text-gray); }
+        .socials a:hover { color: var(--primary); }
+        .payment-methods {
+            display: flex; justify-content: center; gap: 25px;
+            margin-bottom: 25px; color: #666; font-size: 2rem;
+        }
+        footer p { color: #555; font-size: 0.8rem; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .grid { grid-template-columns: 1fr; }
+            .modal-content { margin: 20px; padding: 25px; }
+            .faq-steps { grid-template-columns: 1fr; }
+            .chat-window { width: 300px; right: -20px; }
+            .card-row { grid-template-columns: 1fr; }
+            .timer-container { gap: 10px; }
+            .timer-box { min-width: 70px; padding: 15px; }
+            .timer-number { font-size: 2rem; }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeInUp 0.6s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="logo">NEXUS<span style="color:white">MARKET</span></div>
+        <ul class="nav-links">
+            <li><a href="#products" class="nav-link active" data-section="products">🛒 Товары</a></li>
+            <li><a href="#boosting" class="nav-link" data-section="boosting">🚀 Бустинг</a></li>
+            <li><a href="#hot-deals" class="nav-link" data-section="hot-deals">🔥 Акции</a></li>
+            <li><a href="#faq" class="nav-link" data-section="faq">❓ FAQ</a></li>
+            <li><a href="#reviews" class="nav-link" data-section="reviews">⭐ Отзывы</a></li>
+        </ul>
+        <button class="btn-login" onclick="openLoginModal()">Войти</button>
+    </nav>
+
+    <!-- Главный экран -->
+    <header class="hero">
+        <h1>ТВОЙ ГЕЙМПЛЕЙ<br><span style="color:var(--primary)">ТВОИ ПРАВИЛА</span></h1>
+        <p>Моментальная доставка валюты и профессиональный бустинг для TitanFall 2, Once Human и Ace Combat 7</p>
+        <button class="btn-main" onclick="document.getElementById('products').scrollIntoView()">НАЧАТЬ ПОКУПКИ</button>
+    </header>
+
+    <!-- Секция статистики -->
+    <section class="stats" id="stats">
+        <h2 class="section-title">📊 НАША СТАТИСТИКА</h2>
+        <div class="stats-grid">
+            <div class="stat-card animate">
+                <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                <div class="stat-number" id="statOrders">0</div>
+                <div class="stat-label">Заказов выполнено</div>
+            </div>
+            <div class="stat-card animate delay-1">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number" id="statClients">0</div>
+                <div class="stat-label">Довольных клиентов</div>
+            </div>
+            <div class="stat-card animate delay-2">
+                <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                <div class="stat-number" id="statGames">0</div>
+                <div class="stat-label">Игр поддерживается</div>
+            </div>
+            <div class="stat-card animate delay-3">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-number" id="statTime">0</div>
+                <div class="stat-label">Среднее время (мин)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция товаров -->
+    <section id="products" class="products">
+        <h2 class="section-title">🛒 ИГРОВАЯ ВАЛЮТА</h2>
+        <div class="grid">
+            <div class="card animate">
+                <div class="card-img img-tf2"></div>
+                <div class="card-content">
+                    <span class="game-tag">TitanFall 2</span>
+                    <h3>5 000 Кредитов</h3>
+                    <p>Базовый пакет для покупки скинов на оружие и титанов.</p>
+                    <div class="price-row">
+                        <span class="price">499 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('TitanFall 2 • 5000 Кредитов', 499)">Купить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card animate delay-1">
+                <div class="card-img img-tf2"></div>
+                <div class="card-content">
+                    <span class="game-tag">TitanFall 2</span>
+                    <h3>15 000 Кредитов <span class="discount-badge">-15%</span></h3>
+                    <p>Выгодный пакет! Скидка 15% при покупке большого количества.</p>
+                    <div class="price-row">
+                        <span class="price">1 290 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('TitanFall 2 • 15000 Кредитов', 1290)">Купить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card animate delay-2">
+                <div class="card-img img-tf2"></div>
+                <div class="card-content">
+                    <span class="game-tag">TitanFall 2</span>
+                    <h3>Эксклюзивный скин</h3>
+                    <p>Уникальный камуфляж "Neon Pilot" для вашего титана Ion.</p>
+                    <div class="price-row">
+                        <span class="price">890 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('TitanFall 2 • Скин Neon Pilot', 890)">Купить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card animate">
+                <div class="card-img img-once"></div>
+                <div class="card-content">
+                    <span class="game-tag">Once Human</span>
+                    <h3>1 000 Стархромов</h3>
+                    <p>Ускорь прогресс: крафт, улучшения, редкие предметы.</p>
+                    <div class="price-row">
+                        <span class="price">890 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('Once Human • 1000 Стархромов', 890)">Купить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card animate delay-1">
+                <div class="card-img img-once"></div>
+                <div class="card-content">
+                    <span class="game-tag">Once Human</span>
+                    <h3>3 000 Стархромов <span class="discount-badge">+500</span></h3>
+                    <p>Максимальная выгода! +500 стархромов в подарок.</p>
+                    <div class="price-row">
+                        <span class="price">2 490 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('Once Human • 3000+500 Стархромов', 2490)">Купить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card animate">
+                <div class="card-img img-ac7"></div>
+                <div class="card-content">
+                    <span class="game-tag">Ace Combat 7</span>
+                    <h3>500 ACP</h3>
+                    <p>Валюта для покупки самолётов, оружия и скинов.</p>
+                    <div class="price-row">
+                        <span class="price">550 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('Ace Combat 7 • 500 ACP', 550)">Купить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card animate delay-1">
+                <div class="card-img img-ac7"></div>
+                <div class="card-content">
+                    <span class="game-tag">Ace Combat 7</span>
+                    <h3>2 000 ACP + Самолёт <span class="discount-badge">HIT</span></h3>
+                    <p>Большой пакет валюты + любой самолёт на выбор (F-22, Su-57 и др.).</p>
+                    <div class="price-row">
+                        <span class="price">1 990 ₽</span>
+                        <button class="btn-buy" onclick="buyItem('Ace Combat 7 • 2000 ACP + Самолёт', 1990)">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Бустинга -->
+    <section id="boosting" class="boosting">
+        <h2 class="section-title">🚀 ПОМОЩЬ С ПРОКАЧКОЙ</h2>
+        <div class="grid">
+            <div class="card boost-card animate">
+                <div class="card-img img-once"></div>
+                <div class="card-content">
+                    <span class="game-tag boost-tag">Once Human</span>
+                    <h3>Прохождение бункера</h3>
+                    <p>Поможем с прохождением бункера любой сложности. Получи редкий лут и достижения без гринда.</p>
+                    <div class="price-row">
+                        <span class="price" style="color:var(--accent-boost)">от 1 500 ₽</span>
+                        <button class="btn-buy btn-boost" onclick="orderBoost('Once Human • Бункер любой сложности')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card boost-card animate delay-1">
+                <div class="card-img img-once"></div>
+                <div class="card-content">
+                    <span class="game-tag boost-tag">Once Human</span>
+                    <h3>Фарм ресурсов</h3>
+                    <p>Нафармим любые ресурсы: металл, электроника, редкие материалы. Быстро и безопасно.</p>
+                    <div class="price-row">
+                        <span class="price small" style="color:var(--accent-boost)">от 800 ₽/час</span>
+                        <button class="btn-buy btn-boost" onclick="orderBoost('Once Human • Фарм ресурсов')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card boost-card animate">
+                <div class="card-img img-ac7"></div>
+                <div class="card-content">
+                    <span class="game-tag boost-tag">Ace Combat 7</span>
+                    <h3>Прохождение миссий</h3>
+                    <p>Пройдём любую миссию на S-ранг. Включая DLC и дополнительные задания.</p>
+                    <div class="price-row">
+                        <span class="price" style="color:var(--accent-boost)">от 1 000 ₽</span>
+                        <button class="btn-buy btn-boost" onclick="orderBoost('Ace Combat 7 • Прохождение миссий')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card boost-card animate delay-1">
+                <div class="card-img img-ac7"></div>
+                <div class="card-content">
+                    <span class="game-tag boost-tag">Ace Combat 7</span>
+                    <h3>Открытие самолётов</h3>
+                    <p>Откроем все самолёты и оружие. Быстрая прокачка пилота до максимума.</p>
+                    <div class="price-row">
+                        <span class="price small" style="color:var(--accent-boost)">от 1 500 ₽</span>
+                        <button class="btn-buy btn-boost" onclick="orderBoost('Ace Combat 7 • Открытие самолётов')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card boost-card animate">
+                <div class="card-img img-tf2"></div>
+                <div class="card-content">
+                    <span class="game-tag boost-tag">TitanFall 2</span>
+                    <h3>Прокачка пилота</h3>
+                    <p>Поднимем уровень пилота, откроем все способности и оружие. Идеально для новичков.</p>
+                    <div class="price-row">
+                        <span class="price" style="color:var(--accent-boost)">от 2 000 ₽</span>
+                        <button class="btn-buy btn-boost" onclick="orderBoost('TitanFall 2 • Прокачка пилота')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card boost-card animate delay-1">
+                <div class="card-img img-tf2"></div>
+                <div class="card-content">
+                    <span class="game-tag boost-tag">TitanFall 2</span>
+                    <h3>Рейтинговые бои</h3>
+                    <p>Поможем подняться в рейтинге. Играют опытные пилоты с высоким K/D.</p>
+                    <div class="price-row">
+                        <span class="price small" style="color:var(--accent-boost)">от 1 800 ₽/100 RP</span>
+                        <button class="btn-buy btn-boost" onclick="orderBoost('TitanFall 2 • Рейтинговые бои')">Заказать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Горячих предложений -->
+    <section class="hot-deals" id="hot-deals">
+        <h2 class="section-title">🔥 ГОРЯЧИЕ ПРЕДЛОЖЕНИЯ</h2>
+        <div class="deal-card animate">
+            <h3 class="deal-title">MEGA PACK — ВСЕ ИГРЫ</h3>
+            <p style="color: var(--text-gray); margin-bottom: 20px;">Полный набор валюты для всех игр + бустинг в подарок!</p>
+            <div class="deal-price">
+                <span class="old-price">9 990 ₽</span>
+                <span class="new-price">4 990 ₽</span>
+                <span class="discount-percent">-50%</span>
+            </div>
+            <button class="btn-main" onclick="buyItem('MEGA PACK — Все игры', 4990)" style="width: 100%;">ЗАБРАТЬ СКИДКУ</button>
+        </div>
+        <div class="timer-container">
+            <div class="timer-box">
+                <div class="timer-number" id="hours">00</div>
+                <div class="timer-label">Часов</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="minutes">00</div>
+                <div class="timer-label">Минут</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="seconds">00</div>
+                <div class="timer-label">Секунд</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Лента заказов -->
+    <section class="live-feed" id="live-feed">
+        <h2 class="section-title">📱 ПОСЛЕДНИЕ ЗАКАЗЫ</h2>
+        <div class="live-indicator">
+            <div class="live-dot"></div>
+            <span>LIVE • Обновляется в реальном времени</span>
+        </div>
+        <div class="feed-container" id="feedContainer">
+            <!-- Заказы будут добавляться через JS -->
+        </div>
+    </section>
+
+    <!-- Секция FAQ -->
+    <section id="faq" class="faq">
+        <h2 class="section-title">❓ ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
+        <div class="faq-container">
+            
+            <div class="faq-item animate">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span><i class="fas fa-question-circle faq-icon"></i>Как купить игровую валюту?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>1️⃣ Выберите нужный товар в каталоге<br>
+                    2️⃣ Нажмите кнопку "Купить"<br>
+                    3️⃣ Введите номер телефона и данные карты<br>
+                    4️⃣ Подтвердите заказ и оплатите<br>
+                    5️⃣ Валюта будет доставлена в течение 5-15 минут</p>
+                </div>
+            </div>
+
+            <div class="faq-item animate delay-1">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span><i class="fas fa-rocket faq-icon"></i>Как работает бустинг?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>После заказа услуги бустинга:<br>
+                    ✅ Наш менеджер свяжется с вами по телефону/Telegram<br>
+                    ✅ Вы предоставите доступ к аккаунту (или играем вместе)<br>
+                    ✅ Профессиональные игроки выполнят задачу<br>
+                    ✅ Вы получите уведомление о завершении<br>
+                    ⏱️ Среднее время выполнения: 2-24 часа</p>
+                </div>
+            </div>
+
+            <div class="faq-item animate delay-2">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span><i class="fas fa-shield-alt faq-icon"></i>Это безопасно? Не забанят?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>🔒 Мы используем только безопасные методы<br>
+                    🛡️ Все бустеры имеют опыт от 3 лет<br>
+                    ⚠️ Риск минимален — за 2 года ни одного бана<br>
+                    💎 Гарантия возврата средств в случае проблем</p>
+                </div>
+            </div>
+
+            <div class="faq-item animate">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span><i class="fas fa-clock faq-icon"></i>Сколько времени занимает доставка?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>⚡ Игровая валюта: 5-15 минут после оплаты<br>
+                    🚀 Бустинг (прокачка): 2-24 часа<br>
+                    🎮 Прохождение миссий: 1-3 часа<br>
+                    📞 Поддержка отвечает в течение 10 минут</p>
+                </div>
+            </div>
+
+            <div class="faq-item animate delay-1">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span><i class="fas fa-credit-card faq-icon"></i>Какие способы оплаты есть?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>💳 Банковские карты (Visa, Mastercard, МИР)<br>
+                    ₿ Криптовалюта (Bitcoin, USDT, Ethereum)<br>
+                    📱 QIWI, ЮMoney<br>
+                    🎮 Steam Wallet (с комиссией 10%)<br>
+                    💬 Все платежи защищены SSL-шифрованием</p>
+                </div>
+            </div>
+
+            <div class="faq-item animate delay-2">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span><i class="fas fa-headset faq-icon"></i>Что делать если что-то пошло не так?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>🆘 Напишите в поддержку (Telegram/Discord)<br>
+                    📧 Или на почту: support@nexus-market.com<br>
+                    ⏰ Работаем ежедневно с 10:00 до 23:00 МСК<br>
+                    💰 Гарантия возврата средств в течение 7 дней<br>
+                    🎯 Решаем 99% проблем в течение 1 часа</p>
+                </div>
+            </div>
+
+            <!-- Как это работает (шаги) -->
+            <div class="faq-steps">
+                <div class="step-card animate">
+                    <div class="step-number">1</div>
+                    <h4>Выбери товар</h4>
+                    <p>Валюта или бустинг для твоей игры</p>
+                </div>
+                <div class="step-card animate delay-1">
+                    <div class="step-number">2</div>
+                    <h4>Введи данные</h4>
+                    <p>Телефон и оплата</p>
+                </div>
+                <div class="step-card animate delay-2">
+                    <div class="step-number">3</div>
+                    <h4>Оплати заказ</h4>
+                    <p>Быстро и безопасно</p>
+                </div>
+                <div class="step-card animate delay-3">
+                    <div class="step-number">4</div>
+                    <h4>Получи заказ</h4>
+                    <p>В кратчайшие сроки</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Секция отзывов -->
+    <section id="reviews" class="reviews">
+        <h2 class="section-title">⭐ ОТЗЫВЫ ИГРОКОВ</h2>
+        <div class="grid">
+            <div class="review-card animate">
+                <div class="review-header">
+                    <div class="avatar">A</div>
+                    <div class="user-info">
+                        <h4>Andrey_TF2_Fan</h4>
+                        <span>TitanFall 2 • 5000 Кредитов</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Кредиты пришли через 3 минуты! Цена ниже, чем в Origin. Уже купил скин на Ion — выглядит огонь! 🔥</p>
+                <span class="review-date">12 февраля 2024</span>
+            </div>
+            <div class="review-card animate delay-1">
+                <div class="review-header">
+                    <div class="avatar" style="color:var(--secondary)">K</div>
+                    <div class="user-info">
+                        <h4>Kira_Walker</h4>
+                        <span>Once Human • Бустинг</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Заказывала прохождение бункера 3 уровня. Ребята сделали всё за вечер, лут отличный. Рекомендую!</p>
+                <span class="review-date">10 февраля 2024</span>
+            </div>
+            <div class="review-card animate delay-2">
+                <div class="review-header">
+                    <div class="avatar" style="color:#fff">D</div>
+                    <div class="user-info">
+                        <h4>Strigon_Leader</h4>
+                        <span>Ace Combat 7 • 2000 ACP</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Купил ACP на F-22 Raptor. Всё пришло быстро, теперь гоняю в мультиплеере как профи! ✈️</p>
+                <span class="review-date">8 февраля 2024</span>
+            </div>
+            <div class="review-card animate">
+                <div class="review-header">
+                    <div class="avatar" style="color:var(--primary)">M</div>
+                    <div class="user-info">
+                        <h4>Max_Pilot</h4>
+                        <span>TitanFall 2 • Рейтинговые бои</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Подняли мне ранг с Bronze до Gold за 2 дня. Играли аккуратно, без палевных мувов. Спасибо!</p>
+                <span class="review-date">5 февраля 2024</span>
+            </div>
+            <div class="review-card animate delay-1">
+                <div class="review-header">
+                    <div class="avatar" style="color:var(--accent-boost)">S</div>
+                    <div class="user-info">
+                        <h4>SkyHunter_OH</h4>
+                        <span>Once Human • Фарм ресурсов</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Заказывал фарм электроники. Сделали быстро, аккаунт чистый. Теперь крафлю топовое оружие без проблем!</p>
+                <span class="review-date">1 февраля 2024</span>
+            </div>
+            <div class="review-card animate delay-2">
+                <div class="review-header">
+                    <div class="avatar">R</div>
+                    <div class="user-info">
+                        <h4>Trigger_AC7</h4>
+                        <span>Ace Combat 7 • Прохождение</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Прошли все миссии DLC на S-ранг. Экономя кучу времени! Ребята знают своё дело. 🎯</p>
+                <span class="review-date">28 января 2024</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно ВХОД / РЕГИСТРАЦИЯ -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAuthModal()">&times;</span>
+            
+            <div id="loginForm">
+                <h3>🔐 Вход в аккаунт</h3>
+                <div class="form-group">
+                    <label for="loginEmail">📧 Почта</label>
+                    <input type="email" id="loginEmail" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">🔑 Пароль</label>
+                    <input type="password" id="loginPass" placeholder="••••••••" required>
+                </div>
+                <button class="modal-btn" onclick="handleLogin()">Войти</button>
+                <div class="modal-switch">
+                    Нет аккаунта? <a href="#" onclick="switchToRegister()">Зарегистрироваться</a>
+                </div>
+                <div class="form-footer">🔒 Ваши данные защищены</div>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h3>🎮 Регистрация</h3>
+                <div class="form-group">
+                    <label for="regEmail">📧 Почта</label>
+                    <input type="email" id="regEmail" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPass">🔑 Пароль</label>
+                    <input type="password" id="regPass" placeholder="••••••••" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="regPassConfirm">✅ Повторите пароль</label>
+                    <input type="password" id="regPassConfirm" placeholder="••••••••" required>
+                </div>
+                <button class="modal-btn" onclick="handleRegister()">Создать аккаунт</button>
+                <div class="modal-switch">
+                    Уже есть аккаунт? <a href="#" onclick="switchToLogin()">Войти</a>
+                </div>
+                <div class="form-footer">🎁 Бонус 100 ₽ за регистрацию!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно покупки/заказа с оплатой -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeOrderModal()">&times;</span>
+            <h3 id="orderTitle">Оформление заказа</h3>
+            <p id="orderText" style="color:var(--text-gray); margin: 15px 0; font-size: 0.95rem;"></p>
+            
+            <div class="form-group">
+                <label for="orderPhone">📱 Номер телефона</label>
+                <input type="tel" id="orderPhone" placeholder="+7 (999) 000-00-00" required>
+            </div>
+            
+            <div class="payment-section">
+                <div class="payment-title">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Данные карты</span>
+                </div>
+                
+                <div class="card-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-mir"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardNumber">Номер карты</label>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="cardExpiry">Срок действия</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCvv">CVV/CVC</label>
+                        <input type="password" id="cardCvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                
+                <div class="security-notice">
+                    <i class="fas fa-lock"></i>
+                    <span>🔒 Демо-режим! Данные не отправляются на сервер.</span>
+                </div>
+            </div>
+            
+            <div style="display:flex; gap:15px; margin-top: 20px;">
+                <button class="modal-btn" style="background:#333;" onclick="closeOrderModal()">Отмена</button>
+                <button class="modal-btn" id="orderConfirm" onclick="confirmOrder()">Оплатить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Живой чат -->
+    <div class="chat-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div>
+                    <span class="online-indicator"></span>
+                    <h4>Поддержка Nexus</h4>
+                </div>
+                <span class="chat-close" onclick="toggleChat()">&times;</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    👋 Привет! Я автоматический помощник Nexus Market. Чем могу помочь?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Введите сообщение..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+                <button class="chat-send" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chat-button" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="logo" style="margin-bottom: 20px;">NEXUS<span style="color:white">MARKET</span></div>
+        <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-bitcoin"></i>
+            <i class="fab fa-steam"></i>
+            <i class="fab fa-telegram"></i>
+        </div>
+        <div class="socials">
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>© 2024 Nexus Market. Все права защищены.<br>Не является официальным сайтом разработчиков игр.</p>
+        <p style="margin-top:10px; color:#444;">🔒 Защищённое соединение • 🛡️ Гарантия возврата</p>
+        <p style="margin-top:5px; color:#666; font-size: 0.7rem;">⚠️ Демо-сайт. Платёжные данные не обрабатываются</p>
+    </footer>
+
+    <script>
+        // === СТАТИСТИКА (АНИМАЦИЯ ЧИСЕЛ) ===
+        function animateNumber(elementId, target, duration) {
+            const element = document.getElementById(elementId);
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Запуск анимации статистики при прокрутке
+        const statsSection = document.getElementById('stats');
+        let statsAnimated = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    statsAnimated = true;
+                    animateNumber('statOrders', 15847, 2000);
+                    animateNumber('statClients', 8932, 2000);
+                    animateNumber('statGames', 50, 2000);
+                    animateNumber('statTime', 8, 2000);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(statsSection);
+
+        // === ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ===
+        function updateTimer() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const diff = tomorrow - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // === ЖИВАЯ ЛЕНТА ЗАКАЗОВ ===
+        const feedItems = [
+            { icon: '🎮', text: 'Пользователь ***ov купил TitanFall 2 • 5000 Кредитов', time: '2 мин назад' },
+            { icon: '✈️', text: 'Пользователь ***ex заказал Ace Combat 7 • 2000 ACP', time: '5 мин назад' },
+            { icon: '🧟', text: 'Пользователь ***ka купил Once Human • 3000 Стархромов', time: '8 мин назад' },
+            { icon: '🎮', text: 'Пользователь ***dr заказал бустинг TitanFall 2', time: '12 мин назад' },
+            { icon: '✈️', text: 'Пользователь ***on купил Ace Combat 7 • 500 ACP', time: '15 мин назад' },
+            { icon: '🧟', text: 'Пользователь ***ly заказал фарм Once Human', time: '18 мин назад' }
+        ];
+
+        const feedContainer = document.getElementById('feedContainer');
+
+        function addFeedItem() {
+            const randomItem = feedItems[Math.floor(Math.random() * feedItems.length)];
+            const feedItem = document.createElement('div');
+            feedItem.className = 'feed-item';
+            feedItem.innerHTML = `
+                <div class="feed-icon">${randomItem.icon}</div>
+                <div class="feed-info">
+                    <div class="feed-text">${randomItem.text}</div>
+                    <div class="feed-time">${randomItem.time}</div>
+                </div>
+                <div class="feed-status">✓ Оплачено</div>
+            `;
+            
+            feedContainer.insertBefore(feedItem, feedContainer.firstChild);
+            
+            // Удаляем старые элементы (максимум 5)
+            if (feedContainer.children.length > 5) {
+                feedContainer.removeChild(feedContainer.lastChild);
+            }
+        }
+
+        // Добавляем первые элементы
+        for (let i = 0; i < 3; i++) {
+            addFeedItem();
+        }
+
+        // Добавляем новые каждые 8-15 секунд
+        setInterval(addFeedItem, Math.random() * 7000 + 8000);
+
+        // === FAQ АККОРДЕОН ===
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // === МОДАЛЬНОЕ ОКНО ВХОД/РЕГИСТРАЦИЯ ===
+        const authModal = document.getElementById('authModal');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        function openLoginModal() {
+            authModal.classList.add('active');
+            switchToLogin();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            authModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function switchToRegister() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        }
+
+        function switchToLogin() {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPass').value;
+            
+            if (!email || !pass) {
+                alert('⚠️ Заполните все поля!');
+                return;
+            }
+            
+            closeAuthModal();
+            alert(`✅ Добро пожаловать, ${email.split('@')[0]}!`);
+        }
+
+        function handleRegister() {
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regPassConfirm').value;
+            
+            if (!email || !pass || !confirm) {
+                alert('⚠️ Заполните все поля!');
+                return;
+            }
+            if (pass !== confirm) {
+                alert('❌ Пароли не совпадают!');
+                return;
+            }
+            
+            closeAuthModal();
+            alert(`🎉 Аккаунт создан! Бонус 100 ₽ начислен!`);
+        }
+
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) closeAuthModal();
+        });
+
+        // === МОДАЛЬНОЕ ОКНО ЗАКАЗА ===
+        const orderModal = document.getElementById('orderModal');
+        const orderPhone = document.getElementById('orderPhone');
+        const cardNumber = document.getElementById('cardNumber');
+        const cardExpiry = document.getElementById('cardExpiry');
+        const cardCvv = document.getElementById('cardCvv');
+        
+        let orderCallback = null;
+
+        function openOrderModal(title, text, callback) {
+            document.getElementById('orderTitle').textContent = title;
+            document.getElementById('orderText').innerHTML = text;
+            orderPhone.value = '';
+            cardNumber.value = '';
+            cardExpiry.value = '';
+            cardCvv.value = '';
+            orderCallback = callback;
+            orderModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.remove('active');
+            document.body.style.overflow = '';
+            orderCallback = null;
+        }
+
+        function confirmOrder() {
+            const phone = orderPhone.value.trim();
+            const cardNum = cardNumber.value.trim();
+            const expiry = cardExpiry.value.trim();
+            const cvv = cardCvv.value.trim();
+            
+            if (!phone || phone.replace(/\D/g, '').length < 10) {
+                alert('⚠️ Введите корректный номер телефона!');
+                orderPhone.focus();
+                return;
+            }
+            
+            if (!cardNum || !expiry || !cvv) {
+                alert('⚠️ Заполните все платёжные данные!');
+                return;
+            }
+            
+            if (orderCallback) orderCallback(phone);
+            closeOrderModal();
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        // === ПОКУПКА ТОВАРА ===
+        function buyItem(itemName, price) {
+            openOrderModal(
+                '🛒 Оформление заказа',
+                `Товар: <b style="color:var(--primary)">${itemName}</b><br>Цена: <b style="color:var(--success)">${price} ₽</b>`,
+                (phone) => {
+                    alert(`🎉 Оплата прошла успешно!\n\n${itemName}\nСумма: ${price} ₽\n\nВалюта будет доставлена в течение 5 минут.`);
+                }
+            );
+        }
+
+        // === ЗАКАЗ БУСТИНГА ===
+        function orderBoost(serviceName) {
+            openOrderModal(
+                '🚀 Оформление заказа',
+                `Услуга: <b style="color:var(--accent-boost)">${serviceName}</b>`,
+                (phone) => {
+                    alert(`✅ Заказ принят!\n\n${serviceName}\n\nМенеджер свяжется с вами в течение 15 минут.`);
+                }
+            );
+        }
+
+        // === ФОРМАТИРОВАНИЕ ===
+        orderPhone.addEventListener('input', function(e) {
+            let phone = e.target.value.replace(/\D/g, '');
+            if (phone.length > 0) {
+                if (phone[0] === '7' || phone[0] === '8') phone = phone.substring(1);
+                let formatted = '+7';
+                if (phone.length > 0) formatted += ' (' + phone.substring(0, 3);
+                if (phone.length >= 3) formatted += ') ' + phone.substring(3, 6);
+                if (phone.length >= 6) formatted += '-' + phone.substring(6, 8);
+                if (phone.length >= 8) formatted += '-' + phone.substring(8, 10);
+                e.target.value = formatted;
+            }
+        });
+
+        cardNumber.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            let formatted = '';
+            for (let i = 0; i < value.length && i < 16; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            e.target.value = formatted;
+        });
+
+        cardExpiry.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        cardCvv.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // === НАВИГАЦИЯ ===
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
+
+        // === АНИМАЦИЯ ПРИ СКРОЛЛЕ ===
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .review-card, .faq-item, .step-card, .stat-card, .feed-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // === ЖИВОЙ ЧАТ ===
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('active');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = text;
+            messages.appendChild(userMsg);
+            
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+            
+            setTimeout(() => {
+                const botResponses = [
+                    'Спасибо за вопрос! Менеджер скоро ответит вам.',
+                    'Могу помочь с выбором товара. Что вас интересует?',
+                    'Доставка валюты занимает 5-15 минут после оплаты.',
+                    'Гарантия возврата средств в течение 7 дней!',
+                    'Напишите в Telegram @nexus_support для быстрой связи.'
+                ];
+                
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot';
+                botMsg.textContent = botResponses[Math.floor(Math.random() * botResponses.length)];
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+        }
+
+        // === ИНИЦИАЛИЗАЦИЯ ===
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.animate').forEach((el, i) => {
+                    setTimeout(() => {
+                        el.style.opacity = 1;
+                        el.style.transform = 'translateY(0)';
+                    }, i * 100);
+                });
+            }, 300);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+                closeOrderModal();
+                document.getElementById('chatWindow').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
